@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+config.local.json
+*.local.json
+*report*.json
+private/
+review-local/
+*.mp4
+*.mkv
+*.webm
+*.wav
+*.mp3

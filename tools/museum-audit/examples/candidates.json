@@ -1,0 +1,4 @@
+[
+  {"id":"same","title":"Synthetic archived Example","source_urls":["https://example.invalid/archive/a"]},
+  {"id":"pending","title":"Unrelated synthetic title","rights_status":"unknown","loss_status":"unknown"}
+]
