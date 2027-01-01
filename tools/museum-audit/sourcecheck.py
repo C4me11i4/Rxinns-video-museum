@@ -104,11 +104,164 @@ def read_text_file(path):
     raw=path.read_bytes()
     return raw.decode("utf-8-sig"),sha256(raw)
 
+EVIDENCE_URL_FIELDS = ("source_urls", "rights_evidence_urls", "loss_evidence_urls",
+                       "provenance_evidence_urls", "audio_evidence_urls")
+OPTIONAL_URL_FIELDS = ("reference_urls",)
+STATUS_FIELDS = ("rights_status", "loss_status", "provenance_status", "audio_rights_status")
+
+
+def _citation_string(value):
+    """Syntax only. Never read, authenticate or infer the contents of an evidence URL."""
+    return (isinstance(value, str) and bool(value) and
+            not any(ch.isspace() or ord(ch) < 32 or ord(ch) == 127 for ch in value)
+            and bool(url_keys(value)))
+
+
+def candidate_fields(raw):
+    """Normalize safely for indexing while preserving reasons not to advance this row.
+
+    Bad shapes never substitute dictionary keys, numbers or free text for evidence.
+    Keep well-shaped pieces for duplicate hints even if the row must be reviewed privately.
+    """
+    clean = dict(raw)
+    errors = []
+    for field in EVIDENCE_URL_FIELDS + OPTIONAL_URL_FIELDS + ("aliases",):
+        if field not in raw:
+            continue
+        vals = raw[field]
+        if not isinstance(vals, list):
+            errors.append(field + ":expected_list")
+            clean[field] = []
+            continue
+        valid = (lambda x: isinstance(x, str) and bool(x.strip())) if field == "aliases" else _citation_string
+        clean[field] = [x for x in vals if valid(x)]
+        if len(clean[field]) != len(vals):
+            errors.append(field + ":invalid_item")
+    if "hashes" in raw:
+        values = raw["hashes"]
+        if not isinstance(values, dict):
+            errors.append("hashes:expected_object")
+            clean["hashes"] = {}
+        else:
+            clean["hashes"] = {algorithm: digest for algorithm, digest in values.items()
+                               if isinstance(digest, str) and safe_hash(algorithm, digest)}
+            if len(clean["hashes"]) != len(values):
+                errors.append("hashes:invalid_algorithm_or_digest")
+    for field in STATUS_FIELDS:
+        if field in raw and not isinstance(raw[field], str):
+            clean[field] = "unknown"
+            errors.append(field + ":expected_string")
+    return clean, errors
+
+
+def validate_identities(cases):
+    if not isinstance(cases, list):
+        raise ValueError("Candidate input must be a JSON array")
+    seen = set()
+    for i, raw in enumerate(cases):
+        if not isinstance(raw, dict):
+            raise ValueError(f"Candidate row {i+1}: expected object")
+        id_ = raw.get("id")
+        title = raw.get("title")
+        if (type(id_) not in (int, str) or (isinstance(id_, str) and not id_.strip())
+                or not isinstance(title, str) or not title.strip()):
+            raise ValueError(f"Candidate row {i+1}: missing valid id/title")
+        # JSON integer 1 and string "1" must not produce indistinguishable queue IDs.
+        if str(id_) in seen:
+            raise ValueError(f"Candidate row {i+1}: duplicate input IDs")
+        seen.add(str(id_))
+
+
+def museum_fit(candidate):
+    """Triage explicit declarations; no subject/title inference or automatic acceptance."""
+    record = candidate.get("museum_fit")
+    if not isinstance(record, dict):
+        record = {}
+    reasons = []
+    def review_field(key, acceptable, excluded, reject_code):
+        value = record.get(key)
+        if isinstance(value, str) and value in excluded:
+            reasons.append(reject_code)
+            return "out_of_scope"
+        if value != acceptable:
+            reasons.append(key + "_unknown")
+            return "unknown"
+        return "documented"
+    meme = review_field("meme_status", "documented", {"unrelated"}, "not_an_internet_meme")
+    creator = review_field("creator_original", "documented_unavailable",
+                           {"available_from_creator"}, "creator_original_available")
+    # Citations must be explicitly bound to the relevant question. Merely being a
+    # mirror, a collection link, a failed request or a keyword is not a decision.
+    for key, status in (("meme_evidence_urls", meme), ("creator_evidence_urls", creator)):
+        values = record.get(key)
+        if status == "documented" and not (
+                isinstance(values, list) and any(isinstance(v, str) and
+                    _citation_string(v) for v in values)):
+            reasons.append(key + "_missing")
+    if "out_of_scope" in (meme, creator):
+        tier = "declared_outside_scope"
+    elif reasons:
+        tier = "insufficient_fit_evidence"
+    else:
+        tier = "fit_claims_for_human_review"
+    return {"status": tier, "reasons": reasons,
+            "basis": "declared_metadata_only_not_independently_verified",
+            "owner_acceptance_inferred": False}
+
+SNAPSHOT_SCOPES = {"catalog": {"csv", "tree"}, "contribution_files": {"pr", "tree"}}
+
+def _day(value):
+    try:
+        return isinstance(value, str) and datetime.strptime(value,"%Y-%m-%d").date().isoformat() == value
+    except ValueError:
+        return False
+
+def snapshot_coverage(as_of, sources):
+    """Check declared offline coverage, not the truth or freshness of remote records."""
+    reasons = []
+    scopes = set()
+    if not _day(as_of):
+        reasons.append("comparison_date_missing_or_invalid")
+    if not sources:
+        reasons.append("no_snapshot_sources")
+    for i, src in enumerate(sources):
+        cov = src.get("coverage")
+        # Supplemental notes/indices remain useful as hints; they cannot attest to
+        # both the holding catalogue and every current contribution file list.
+        if cov is None:
+            if src.get("kind") == "tree" and src.get("truncated") is not False:
+                reasons.append(f"input_{i}:tree_incomplete_or_unknown")
+            continue
+        if not isinstance(cov, dict) or not isinstance(cov.get("scope"), str):
+            reasons.append(f"input_{i}:invalid_coverage")
+            continue
+        scope = cov["scope"]
+        if scope not in SNAPSHOT_SCOPES or src.get("kind") not in SNAPSHOT_SCOPES[scope]:
+            reasons.append(f"input_{i}:scope_kind_mismatch")
+            continue
+        problems = []
+        if cov.get("complete") is not True: problems.append("pagination_unconfirmed")
+        if not _day(cov.get("captured_on")) or cov["captured_on"] != as_of:
+            problems.append("not_same_declared_date")
+        count = cov.get("indexed_rows")
+        if type(count) is not int or count < 0 or count != src.get("records"):
+            problems.append("indexed_row_count_mismatch")
+        if src.get("kind") == "tree" and src.get("truncated") is not False:
+            problems.append("tree_incomplete_or_unknown")
+        if not problems:
+            scopes.add(scope)
+        reasons.extend(f"input_{i}:" + item for item in problems)
+    reasons.extend("missing_covered_scope:" + x for x in sorted(set(SNAPSHOT_SCOPES)-scopes))
+    return {"status": "claims_for_declared_date_only" if not reasons else "insufficient_snapshot_coverage",
+            "as_of": as_of if _day(as_of) else None, "coverage_reasons": reasons,
+            "live_repository_checked": False}
+
 class Index:
     def __init__(self):
         self.rows=[]
         self.keys=defaultdict(list)
         self.sources=[]
+        self.snapshot = snapshot_coverage(None, [])
     def add_key(self,row_id,kind,key):
         if key and row_id not in self.keys[(kind,key)]:
             self.keys[(kind,key)].append(row_id)
@@ -149,8 +302,10 @@ class Index:
     def load_tree(self,path,label):
         txt,digest=read_text_file(path)
         data=json.loads(txt)
+        if not isinstance(data, dict) or not isinstance(data.get("tree"), list):
+            raise ValueError("Git tree snapshot missing its file list: "+label)
         n=0
-        for r in data.get("tree",[]):
+        for r in data["tree"]:
             name=r.get("path","")
             if r.get("type")!="blob" or posixpath.splitext(name)[1].lower() not in MEDIA_EXTS: continue
             self.add_row(label,r.get("sha",""),media_stem(name),paths=[name],hashes={"git_blob_sha1":r.get("sha","")})
@@ -159,6 +314,9 @@ class Index:
     def load_pr(self,path,label):
         txt,digest=read_text_file(path)
         data=json.loads(txt)
+        if not isinstance(data, list) or not all(isinstance(r,dict) and
+                isinstance(r.get("filename"),str) and r["filename"].strip() for r in data):
+            raise ValueError("PR file snapshot must be a list of named files: "+label)
         for r in data:
             name=r.get("filename","")
             # intentionally retain prior removed/renamed files as history hints
@@ -177,6 +335,7 @@ class Index:
         self.add_row(label,"notes",path.stem,refs=[txt])
         self.sources.append({"source":label,"records":1,"metadata_sha256":digest})
     def check(self,candidate):
+        candidate, schema_errors = candidate_fields(candidate)
         hits=defaultdict(set)
         def hit(kind,key,reason):
             for rid in self.keys.get((kind,key),[]):
@@ -214,17 +373,56 @@ class Index:
         loss=candidate.get("loss_status","unknown")
         provenance=candidate.get("provenance_status","unknown")
         # manual annotations never result in public or automatic action.
-        required=["source_urls","rights_evidence_urls","loss_evidence_urls","provenance_evidence_urls","audio_evidence_urls"]
-        missing=[k for k in required if not any(url_keys(u) for u in candidate.get(k,[]))]
-        eligible=(not missing and tier=="no_metadata_match" and rights=="exact_version_verified" and
+        missing=[k for k in EVIDENCE_URL_FIELDS if not candidate.get(k,[])]
+        fit = museum_fit(candidate)
+        eligible=(not schema_errors and self.snapshot["status"] == "claims_for_declared_date_only" and
+                  fit["status"] == "fit_claims_for_human_review" and not missing and tier=="no_metadata_match" and rights=="exact_version_verified" and
                   loss=="documented" and provenance=="documented" and
                   candidate.get("audio_rights_status") in {"exact_version_verified","documented_silent"})
         return {"id":candidate["id"],"title":candidate["title"],"duplicate_triage":tier,
-                "potential_matches":res,"rights_status":rights,"loss_status":loss,
+                "input_errors":schema_errors, "snapshot_status":self.snapshot["status"], "museum_fit":fit, "potential_matches":res,"rights_status":rights,"loss_status":loss,
                 "provenance_status":provenance,"missing_evidence_url_fields":missing,
                 "audio_rights_status":candidate.get("audio_rights_status","unknown"),
                 "next_gate":"human_validation_only" if eligible else "hold_private_evidence",
                 "public_submit_authorized":False,"media_fetched":False}
+
+def batch_identity_review(cases):
+    """Group independent *direct* evidence within this submission, without pairwise expansion.
+
+    A group is a review hint, never a merge verdict. Shared titles, references, generic
+    URLs and collection IDs have no precise identity semantics here. Overlapping groups
+    deliberately remain separate (A--B and B--C is not evidence of A--C).
+    """
+    by_key = defaultdict(set)
+    for i, case in enumerate(cases):
+        case, _ = candidate_fields(case)
+        for url in case.get("source_urls", []):
+            for kind, key in url_keys(url):
+                if kind == "media_id":
+                    by_key[("platform_media_id", key)].add(i)
+        for kind, value in case.get("hashes", {}).items():
+            digest = safe_hash(kind, value)
+            if digest:
+                by_key[("hash:" + kind, digest)].add(i)
+    groups = []
+    refs = [[] for _ in cases]
+    by_members = {}
+    for (reason, _), indices in sorted(by_key.items()):
+        if len(indices) < 2:
+            continue
+        members = tuple(sorted(indices))
+        group = by_members.get(members)
+        if group is None:
+            ident = "batch-%04d" % (len(groups) + 1)
+            group = {"group_id": ident, "reasons": [], "candidate_ids": [cases[i]["id"] for i in members]}
+            by_members[members] = group
+            groups.append(group)
+            for i in members:
+                refs[i].append(ident)
+        if reason not in group["reasons"]:
+            group["reasons"].append(reason)
+    return groups, refs
+
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
@@ -269,13 +467,27 @@ def main(argv=None):
         method={"csv":idx.load_csv,"tree":idx.load_tree,"pr":idx.load_pr,"pr_index":idx.load_pr_index,"md":idx.load_md}.get(rec["kind"])
         if method is None: raise ValueError("invalid input kind")
         method(f,rec["label"])
+        idx.sources[-1]["kind"] = rec["kind"]
+        idx.sources[-1]["coverage"] = rec.get("coverage")
+    idx.snapshot = snapshot_coverage(cfg.get("as_of"), idx.sources)
     cases=json.loads(args.candidates.read_text(encoding="utf-8-sig"))
-    if len({c["id"] for c in cases})!=len(cases): raise ValueError("duplicate input IDs")
+    try:
+        validate_identities(cases)
+    except ValueError as e:
+        raise SystemExit(str(e))
     results=[idx.check(c) for c in cases]
+    batch_groups, refs = batch_identity_review(cases)
+    for result, group_ids in zip(results, refs):
+        result["batch_identity_group_ids"] = group_ids
+        if group_ids:
+            result["next_gate"] = "hold_private_evidence"
     probes=[]
     if args.probe_youtube:
         seen=set()
         for c in cases:
+            c, schema_errors = candidate_fields(c)
+            if schema_errors:
+                continue
             for u in c.get("source_urls",[]):
                 k=next((k for t,k in url_keys(u) if t=="media_id" and k.startswith("youtube:")),None)
                 if not k or k in seen or len(probes)>=args.probe_limit: continue
@@ -285,8 +497,9 @@ def main(argv=None):
                     probes.append(probe)
                     time.sleep(.2)
     report={"checked_at":datetime.now(BJ).isoformat(),"scope":"metadata-only, saved snapshots; no media hash recalculation or perceptual comparison",
-            "sources":idx.sources,"indexed_records":len(idx.rows),
+            "batch_identity_groups":batch_groups, "snapshot":idx.snapshot, "sources":idx.sources,"indexed_records":len(idx.rows),
             "counts":dict(Counter(r["duplicate_triage"] for r in results)),
+            "next_gate_counts":dict(Counter(r["next_gate"] for r in results)),
             "results":results,"public_metadata_probes":probes}
     # exclusive create; never overwrite.
     with args.output.open("x",encoding="utf-8") as f: json.dump(report,f,ensure_ascii=False,indent=2)

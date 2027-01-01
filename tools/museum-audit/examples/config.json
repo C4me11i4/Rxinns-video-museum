@@ -1,1 +1,27 @@
-{"inputs":[{"kind":"csv","path":"index.csv","label":"synthetic-example"}]}
+{
+  "as_of": "2026-12-30",
+  "inputs": [
+    {
+      "kind": "csv",
+      "path": "index.csv",
+      "label": "synthetic-example",
+      "coverage": {
+        "scope": "catalog",
+        "complete": true,
+        "captured_on": "2026-12-30",
+        "indexed_rows": 1
+      }
+    },
+    {
+      "kind": "pr",
+      "path": "contribution-files.json",
+      "label": "synthetic-empty-contribution-list",
+      "coverage": {
+        "scope": "contribution_files",
+        "complete": true,
+        "captured_on": "2026-12-30",
+        "indexed_rows": 0
+      }
+    }
+  ]
+}

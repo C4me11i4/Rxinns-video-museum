@@ -63,6 +63,13 @@ class SourceCheck(unittest.TestCase):
         self.assertIn("rights_evidence_urls",idx.check(candidate)["missing_evidence_url_fields"])
         for k in ("source_urls","rights_evidence_urls","loss_evidence_urls","provenance_evidence_urls","audio_evidence_urls"):
             candidate[k]=["https://example.invalid/synthetic-test/"+k]
+        self.assertEqual(idx.check(candidate)["next_gate"],"hold_private_evidence")
+        candidate["museum_fit"]={"meme_status":"documented","creator_original":"documented_unavailable",
+            "meme_evidence_urls":["https://example.invalid/meme"],
+            "creator_evidence_urls":["https://example.invalid/creator-history"]}
+        self.assertEqual(idx.check(candidate)["next_gate"],"hold_private_evidence")
+        fixtures=json.loads((Path(__file__).parent/"examples/config.json").read_text("utf-8"))
+        idx.snapshot=s.snapshot_coverage(fixtures["as_of"],[dict(r,records=r["coverage"]["indexed_rows"]) for r in fixtures["inputs"]])
         self.assertEqual(idx.check(candidate)["next_gate"],"human_validation_only")
         self.assertFalse(idx.check(candidate)["public_submit_authorized"])
         candidate["audio_rights_status"]="unknown"

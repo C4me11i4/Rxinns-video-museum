@@ -1,0 +1,101 @@
+[
+  {
+    "id": "withheld-generic",
+    "title": "Synthetic general science lesson",
+    "rights_status": "exact_version_verified",
+    "loss_status": "documented",
+    "provenance_status": "documented",
+    "audio_rights_status": "documented_silent",
+    "source_urls": [
+      "https://example.invalid/fiction/source_urls"
+    ],
+    "rights_evidence_urls": [
+      "https://example.invalid/fiction/rights_evidence_urls"
+    ],
+    "loss_evidence_urls": [
+      "https://example.invalid/fiction/loss_evidence_urls"
+    ],
+    "provenance_evidence_urls": [
+      "https://example.invalid/fiction/provenance_evidence_urls"
+    ],
+    "audio_evidence_urls": [
+      "https://example.invalid/fiction/audio_evidence_urls"
+    ],
+    "museum_fit": {
+      "meme_status": "unrelated",
+      "creator_original": "documented_unavailable",
+      "meme_evidence_urls": [
+        "https://example.invalid/fiction/community-ledger"
+      ],
+      "creator_evidence_urls": [
+        "https://example.invalid/fiction/creator-history"
+      ]
+    }
+  },
+  {
+    "id": "original-online",
+    "title": "Synthetic broken-menu catchphrase",
+    "rights_status": "exact_version_verified",
+    "loss_status": "documented",
+    "provenance_status": "documented",
+    "audio_rights_status": "documented_silent",
+    "source_urls": [
+      "https://example.invalid/fiction/source_urls"
+    ],
+    "rights_evidence_urls": [
+      "https://example.invalid/fiction/rights_evidence_urls"
+    ],
+    "loss_evidence_urls": [
+      "https://example.invalid/fiction/loss_evidence_urls"
+    ],
+    "provenance_evidence_urls": [
+      "https://example.invalid/fiction/provenance_evidence_urls"
+    ],
+    "audio_evidence_urls": [
+      "https://example.invalid/fiction/audio_evidence_urls"
+    ],
+    "museum_fit": {
+      "meme_status": "documented",
+      "creator_original": "available_from_creator",
+      "meme_evidence_urls": [
+        "https://example.invalid/fiction/community-ledger"
+      ],
+      "creator_evidence_urls": [
+        "https://example.invalid/fiction/creator-history"
+      ]
+    }
+  },
+  {
+    "id": "ready-for-a-person",
+    "title": "Synthetic broken-menu catchphrase",
+    "rights_status": "exact_version_verified",
+    "loss_status": "documented",
+    "provenance_status": "documented",
+    "audio_rights_status": "documented_silent",
+    "source_urls": [
+      "https://example.invalid/fiction/source_urls"
+    ],
+    "rights_evidence_urls": [
+      "https://example.invalid/fiction/rights_evidence_urls"
+    ],
+    "loss_evidence_urls": [
+      "https://example.invalid/fiction/loss_evidence_urls"
+    ],
+    "provenance_evidence_urls": [
+      "https://example.invalid/fiction/provenance_evidence_urls"
+    ],
+    "audio_evidence_urls": [
+      "https://example.invalid/fiction/audio_evidence_urls"
+    ],
+    "museum_fit": {
+      "meme_status": "documented",
+      "creator_original": "documented_unavailable",
+      "meme_evidence_urls": [
+        "https://example.invalid/fiction/community-ledger"
+      ],
+      "creator_evidence_urls": [
+        "https://example.invalid/fiction/creator-history"
+      ]
+    }
+  }
+]
