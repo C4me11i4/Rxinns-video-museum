@@ -1,0 +1,41 @@
+name: Museum audit review gate
+
+'on':
+  push:
+    branches:
+      - 'dot/museum-audit-review-20270102'
+    paths:
+      - 'tools/museum-audit/**'
+      - '.github/workflows/museum-audit-review.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  offline-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check runner tools before checkout
+        run: |
+          git --version
+          python3 --version
+          python3 -c 'import re, subprocess; v=subprocess.check_output(["git","--version"], text=True); assert tuple(map(int,re.search(r"([0-9]+)\.([0-9]+)",v).groups())) >= (2,25), "Sparse-capable Git required"'
+      - name: Checkout audit code only
+        # Official actions/checkout v6 (Node24), pinned. Its verified implementation
+        # uses blob:none automatically with sparse-checkout; no full clone or archive fallback.
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+          lfs: false
+          submodules: false
+          sparse-checkout: |
+            /tools/museum-audit/
+          sparse-checkout-cone-mode: false
+      - name: Run offline tests and synthetic CLI gate
+        run: python3 tools/museum-audit/ci_gate.py --verify-ci-checkout
