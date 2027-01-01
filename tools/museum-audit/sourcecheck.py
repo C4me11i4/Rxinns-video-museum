@@ -453,9 +453,11 @@ def main(argv=None):
     p.add_argument("--config",required=True,type=Path)
     p.add_argument("--candidates",required=True,type=Path)
     p.add_argument("--output",required=True,type=Path,help="write NEW JSON only")
+    p.add_argument("--review-queue",action="store_true",help="opt-in strict declaration queue; offline only")
     p.add_argument("--probe-youtube",action="store_true",help="optional public metadata only")
     p.add_argument("--probe-limit",type=int,default=8)
     args=p.parse_args(argv)
+    if args.review_queue and args.probe_youtube: p.error("--review-queue is offline only")
     if args.output.exists(): raise SystemExit("Output already exists; no overwrite")
     if not 0<=args.probe_limit<=20: raise SystemExit("probe-limit must be 0..20")
     cfg=json.loads(args.config.read_text(encoding="utf-8-sig"))
@@ -481,6 +483,10 @@ def main(argv=None):
         result["batch_identity_group_ids"] = group_ids
         if group_ids:
             result["next_gate"] = "hold_private_evidence"
+    queue=None
+    if args.review_queue:
+        from review_queue import review_queue
+        queue=review_queue(cases,results,normalize,_citation_string)
     probes=[]
     if args.probe_youtube:
         seen=set()
@@ -501,6 +507,7 @@ def main(argv=None):
             "counts":dict(Counter(r["duplicate_triage"] for r in results)),
             "next_gate_counts":dict(Counter(r["next_gate"] for r in results)),
             "results":results,"public_metadata_probes":probes}
+    if queue is not None: report["review_queue"]=queue
     # exclusive create; never overwrite.
     with args.output.open("x",encoding="utf-8") as f: json.dump(report,f,ensure_ascii=False,indent=2)
     print(json.dumps({"indexed_records":len(idx.rows),"counts":report["counts"],"probe_count":len(probes),"output":str(args.output)},ensure_ascii=False))

@@ -10,7 +10,7 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 SCOPE = "tools/museum-audit/"
-MIN_TESTS = 80
+MIN_TESTS = 98
 MAX_PACK_KIB = 32 * 1024
 
 
@@ -108,6 +108,20 @@ def run_cli():
                         "--candidates", str(HERE / "examples/fit-candidates.json"),
                         "--output", str(out)], cwd=HERE, check=True)
         verify_report(json.loads(out.read_text("utf-8")))
+        strict = Path(td) / "strict-report.json"
+        subprocess.run([sys.executable, str(HERE / "sourcecheck.py"),
+                        "--config", str(HERE / "examples/config.json"),
+                        "--candidates", str(HERE / "examples/review-candidates.json"),
+                        "--output", str(strict), "--review-queue"], cwd=HERE, check=True)
+        q=json.loads(strict.read_text("utf8"))
+        require(q["review_queue"]["counts"]=={"human_evidence_review_only":1,"declaration_conflict_review":1,
+                                              "declared_outside_scope":1,"evidence_needed":1},
+                "Strict queue classification drift")
+        require(q["next_gate_counts"]=={"hold_private_evidence":3,"human_validation_only":1},
+                "Strict queue cannot bypass intake")
+        require(not q["public_metadata_probes"] and all(
+            not x["public_submit_authorized"] and not x["media_fetched"] for x in q["results"]),
+                "Strict queue must not access media or grant authorization")
     print("Offline CLI acceptance passed (0 authorizations, 0 media fetches, 0 probes)")
 
 

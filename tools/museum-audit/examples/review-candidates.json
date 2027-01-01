@@ -1,0 +1,435 @@
+[
+  {
+    "id": "strict-ready",
+    "title": "Synthetic preserved forum malfunction",
+    "rights_status": "exact_version_verified",
+    "loss_status": "documented",
+    "provenance_status": "documented",
+    "audio_rights_status": "documented_silent",
+    "source_urls": [
+      "https://example.invalid/fiction/source_urls"
+    ],
+    "rights_evidence_urls": [
+      "https://example.invalid/fiction/rights_evidence_urls"
+    ],
+    "loss_evidence_urls": [
+      "https://example.invalid/fiction/loss_evidence_urls"
+    ],
+    "provenance_evidence_urls": [
+      "https://example.invalid/fiction/provenance_evidence_urls"
+    ],
+    "audio_evidence_urls": [
+      "https://example.invalid/fiction/audio_evidence_urls"
+    ],
+    "museum_fit": {
+      "meme_status": "documented",
+      "creator_original": "documented_unavailable",
+      "meme_evidence_urls": [
+        "https://example.invalid/fiction/community-ledger"
+      ],
+      "creator_evidence_urls": [
+        "https://example.invalid/fiction/creator-history"
+      ]
+    },
+    "hashes": {
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "curation_packet": {
+      "schema": "museum-review-packet/1",
+      "version_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "selection": {
+        "reason": "documented_internet_meme_recovery",
+        "rationale": "Synthetic meme history declaration only"
+      },
+      "claims": {
+        "meme": [
+          {
+            "url": "https://example.invalid/fiction/community-ledger",
+            "scope": "meme_history",
+            "candidate_version_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "Synthetic dated evidence locator for meme"
+          }
+        ],
+        "creator": [
+          {
+            "url": "https://example.invalid/fiction/creator-history",
+            "scope": "original_history",
+            "candidate_version_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "Synthetic dated evidence locator for creator"
+          }
+        ],
+        "loss": [
+          {
+            "url": "https://example.invalid/fiction/loss_evidence_urls",
+            "scope": "original_history",
+            "candidate_version_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "Synthetic dated evidence locator for loss"
+          }
+        ],
+        "provenance": [
+          {
+            "url": "https://example.invalid/fiction/provenance_evidence_urls",
+            "scope": "exact_candidate",
+            "candidate_version_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "Synthetic dated evidence locator for provenance"
+          }
+        ],
+        "rights": [
+          {
+            "url": "https://example.invalid/fiction/rights_evidence_urls",
+            "scope": "exact_candidate",
+            "candidate_version_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "Synthetic dated evidence locator for rights"
+          }
+        ],
+        "audio_origin": [
+          {
+            "url": "https://example.invalid/fiction/audio_evidence_urls",
+            "scope": "exact_candidate",
+            "candidate_version_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "Synthetic dated evidence locator for audio_origin"
+          }
+        ],
+        "audio_rights": [
+          {
+            "url": "https://example.invalid/fiction/audio_evidence_urls",
+            "scope": "exact_candidate",
+            "candidate_version_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "Synthetic dated evidence locator for audio_rights"
+          }
+        ]
+      },
+      "audio": {
+        "version_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "probe": "audio_stream_present",
+        "audibility": "silent",
+        "origin": "documented_original_silent"
+      }
+    }
+  },
+  {
+    "id": "strict-malformed",
+    "title": "Synthetic unrelated example filename",
+    "rights_status": "exact_version_verified",
+    "loss_status": "documented",
+    "provenance_status": "documented",
+    "audio_rights_status": "documented_silent",
+    "source_urls": [
+      "https://example.invalid/fiction/source_urls"
+    ],
+    "rights_evidence_urls": [
+      "https://example.invalid/fiction/rights_evidence_urls"
+    ],
+    "loss_evidence_urls": [
+      "https://example.invalid/fiction/loss_evidence_urls"
+    ],
+    "provenance_evidence_urls": [
+      "https://example.invalid/fiction/provenance_evidence_urls"
+    ],
+    "audio_evidence_urls": [
+      "https://example.invalid/fiction/audio_evidence_urls"
+    ],
+    "museum_fit": {
+      "meme_status": "documented",
+      "creator_original": "documented_unavailable",
+      "meme_evidence_urls": [
+        "https://example.invalid/fiction/community-ledger",
+        null
+      ],
+      "creator_evidence_urls": [
+        "https://example.invalid/fiction/creator-history"
+      ]
+    },
+    "hashes": {
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "curation_packet": {
+      "schema": "museum-review-packet/1",
+      "version_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "selection": {
+        "reason": "documented_internet_meme_recovery",
+        "rationale": "Synthetic meme history declaration only"
+      },
+      "claims": {
+        "meme": [
+          {
+            "url": "https://example.invalid/fiction/community-ledger",
+            "scope": "meme_history",
+            "candidate_version_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "locator": "Synthetic dated evidence locator for meme"
+          }
+        ],
+        "creator": [
+          {
+            "url": "https://example.invalid/fiction/creator-history",
+            "scope": "original_history",
+            "candidate_version_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "locator": "Synthetic dated evidence locator for creator"
+          }
+        ],
+        "loss": [
+          {
+            "url": "https://example.invalid/fiction/loss_evidence_urls",
+            "scope": "original_history",
+            "candidate_version_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "locator": "Synthetic dated evidence locator for loss"
+          }
+        ],
+        "provenance": [
+          {
+            "url": "https://example.invalid/fiction/provenance_evidence_urls",
+            "scope": "exact_candidate",
+            "candidate_version_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "locator": "Synthetic dated evidence locator for provenance"
+          }
+        ],
+        "rights": [
+          {
+            "url": "https://example.invalid/fiction/rights_evidence_urls",
+            "scope": "exact_candidate",
+            "candidate_version_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "locator": "Synthetic dated evidence locator for rights"
+          }
+        ],
+        "audio_origin": [
+          {
+            "url": "https://example.invalid/fiction/audio_evidence_urls",
+            "scope": "exact_candidate",
+            "candidate_version_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "locator": "Synthetic dated evidence locator for audio_origin"
+          }
+        ],
+        "audio_rights": [
+          {
+            "url": "https://example.invalid/fiction/audio_evidence_urls",
+            "scope": "exact_candidate",
+            "candidate_version_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "locator": "Synthetic dated evidence locator for audio_rights"
+          }
+        ]
+      },
+      "audio": {
+        "version_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "probe": "audio_stream_present",
+        "audibility": "silent",
+        "origin": "documented_original_silent"
+      }
+    }
+  },
+  {
+    "id": "strict-generic",
+    "title": "Synthetic ordinary educational footage",
+    "rights_status": "exact_version_verified",
+    "loss_status": "documented",
+    "provenance_status": "documented",
+    "audio_rights_status": "documented_silent",
+    "source_urls": [
+      "https://example.invalid/fiction/source_urls"
+    ],
+    "rights_evidence_urls": [
+      "https://example.invalid/fiction/rights_evidence_urls"
+    ],
+    "loss_evidence_urls": [
+      "https://example.invalid/fiction/loss_evidence_urls"
+    ],
+    "provenance_evidence_urls": [
+      "https://example.invalid/fiction/provenance_evidence_urls"
+    ],
+    "audio_evidence_urls": [
+      "https://example.invalid/fiction/audio_evidence_urls"
+    ],
+    "museum_fit": {
+      "meme_status": "unrelated",
+      "creator_original": "documented_unavailable",
+      "meme_evidence_urls": [
+        "https://example.invalid/fiction/community-ledger"
+      ],
+      "creator_evidence_urls": [
+        "https://example.invalid/fiction/creator-history"
+      ]
+    },
+    "hashes": {
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "curation_packet": {
+      "schema": "museum-review-packet/1",
+      "version_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "selection": {
+        "reason": "declared_outside_scope",
+        "rationale": "Synthetic meme history declaration only"
+      },
+      "claims": {
+        "meme": [
+          {
+            "url": "https://example.invalid/fiction/community-ledger",
+            "scope": "meme_history",
+            "candidate_version_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "locator": "Synthetic dated evidence locator for meme"
+          }
+        ],
+        "creator": [
+          {
+            "url": "https://example.invalid/fiction/creator-history",
+            "scope": "original_history",
+            "candidate_version_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "locator": "Synthetic dated evidence locator for creator"
+          }
+        ],
+        "loss": [
+          {
+            "url": "https://example.invalid/fiction/loss_evidence_urls",
+            "scope": "original_history",
+            "candidate_version_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "locator": "Synthetic dated evidence locator for loss"
+          }
+        ],
+        "provenance": [
+          {
+            "url": "https://example.invalid/fiction/provenance_evidence_urls",
+            "scope": "exact_candidate",
+            "candidate_version_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "locator": "Synthetic dated evidence locator for provenance"
+          }
+        ],
+        "rights": [
+          {
+            "url": "https://example.invalid/fiction/rights_evidence_urls",
+            "scope": "exact_candidate",
+            "candidate_version_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "locator": "Synthetic dated evidence locator for rights"
+          }
+        ],
+        "audio_origin": [
+          {
+            "url": "https://example.invalid/fiction/audio_evidence_urls",
+            "scope": "exact_candidate",
+            "candidate_version_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "locator": "Synthetic dated evidence locator for audio_origin"
+          }
+        ],
+        "audio_rights": [
+          {
+            "url": "https://example.invalid/fiction/audio_evidence_urls",
+            "scope": "exact_candidate",
+            "candidate_version_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "locator": "Synthetic dated evidence locator for audio_rights"
+          }
+        ]
+      },
+      "audio": {
+        "version_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "probe": "audio_stream_present",
+        "audibility": "silent",
+        "origin": "documented_original_silent"
+      }
+    }
+  },
+  {
+    "id": "strict-audio-unknown",
+    "title": "Synthetic odd chat relay clip",
+    "rights_status": "exact_version_verified",
+    "loss_status": "documented",
+    "provenance_status": "documented",
+    "audio_rights_status": "documented_silent",
+    "source_urls": [
+      "https://example.invalid/fiction/source_urls"
+    ],
+    "rights_evidence_urls": [
+      "https://example.invalid/fiction/rights_evidence_urls"
+    ],
+    "loss_evidence_urls": [
+      "https://example.invalid/fiction/loss_evidence_urls"
+    ],
+    "provenance_evidence_urls": [
+      "https://example.invalid/fiction/provenance_evidence_urls"
+    ],
+    "audio_evidence_urls": [
+      "https://example.invalid/fiction/audio_evidence_urls"
+    ],
+    "museum_fit": {
+      "meme_status": "documented",
+      "creator_original": "documented_unavailable",
+      "meme_evidence_urls": [
+        "https://example.invalid/fiction/community-ledger"
+      ],
+      "creator_evidence_urls": [
+        "https://example.invalid/fiction/creator-history"
+      ]
+    },
+    "hashes": {
+      "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "curation_packet": {
+      "schema": "museum-review-packet/1",
+      "version_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "selection": {
+        "reason": "documented_internet_meme_recovery",
+        "rationale": "Synthetic meme history declaration only"
+      },
+      "claims": {
+        "meme": [
+          {
+            "url": "https://example.invalid/fiction/community-ledger",
+            "scope": "meme_history",
+            "candidate_version_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "locator": "Synthetic dated evidence locator for meme"
+          }
+        ],
+        "creator": [
+          {
+            "url": "https://example.invalid/fiction/creator-history",
+            "scope": "original_history",
+            "candidate_version_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "locator": "Synthetic dated evidence locator for creator"
+          }
+        ],
+        "loss": [
+          {
+            "url": "https://example.invalid/fiction/loss_evidence_urls",
+            "scope": "original_history",
+            "candidate_version_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "locator": "Synthetic dated evidence locator for loss"
+          }
+        ],
+        "provenance": [
+          {
+            "url": "https://example.invalid/fiction/provenance_evidence_urls",
+            "scope": "exact_candidate",
+            "candidate_version_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "locator": "Synthetic dated evidence locator for provenance"
+          }
+        ],
+        "rights": [
+          {
+            "url": "https://example.invalid/fiction/rights_evidence_urls",
+            "scope": "exact_candidate",
+            "candidate_version_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "locator": "Synthetic dated evidence locator for rights"
+          }
+        ],
+        "audio_origin": [
+          {
+            "url": "https://example.invalid/fiction/audio_evidence_urls",
+            "scope": "exact_candidate",
+            "candidate_version_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "locator": "Synthetic dated evidence locator for audio_origin"
+          }
+        ],
+        "audio_rights": [
+          {
+            "url": "https://example.invalid/fiction/audio_evidence_urls",
+            "scope": "exact_candidate",
+            "candidate_version_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "locator": "Synthetic dated evidence locator for audio_rights"
+          }
+        ]
+      },
+      "audio": {
+        "version_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "probe": "audio_stream_present",
+        "audibility": "unknown",
+        "origin": "unknown"
+      }
+    }
+  }
+]

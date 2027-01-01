@@ -66,3 +66,19 @@ Windows 可用 `--ffprobe` 指定已安装可信程序路径；不要把私有�
 独立审阅分支 `dot/museum-audit-review-20270102` 的工具/其工作流发生变更时运行离线 CI。不触发馆藏网站发布，不上传产物，不读取私有文件、真实候选或音轨。checkout 固定官方提交且限定工具路径、单提交深度与 blob:none；检验实际工作区范围和 pack 体积后执行测试。测试数至少 80 项且不允许跳过，再执行真实 CLI 验证合成样例拒绝/转人工状态与零发布权限、零外联探测。这个门槛只验证代码回归，不能代替实际史料/权利审核。
 
 本地打包前在 `tools/museum-audit` 执行 `python ci_gate.py`；CI 自动加 `--verify-ci-checkout`。通过后只可准备源码审阅包；README、合成 fixtures、测试和源码可以打包，真实记录与音视频必须始终排除。没有正式 Release、标签、PR 或生产部署权限。
+
+
+### 显式人工候选队列（2027-01-02）
+
+```console
+python sourcecheck.py --config examples/config.json --candidates examples/review-candidates.json --output NEW-review.json --review-queue
+```
+
+默认旧门/报告不变；新队列选择后拒绝与 `--probe-youtube` 同用，不访问媒体或网络。复用原题材门槛、快照覆盖、完整候选检查和同批查重。仅对声明分流，**没有自动收录/排除视频真实性、自动权利认证或内容发布**。不要根据 NASA、其他来源域、普通科普/猎奇关键词自动给作品判分。明确人的选材理由，证据不足就保留待研究；罕见科技片段即使当过网络梗也须遵守本馆收录标准与原版可得性门槛。
+
+- 可选 `curation_packet`： schema=`museum-review-packet/1`；version_sha256 须为已有合法候选 hashes.sha256 同一小写64位摘要（这里只核声明的一致性，不读媒体或重算文件）；`selection={reason,rationale}` 中 reason 仅 documented_internet_meme_recovery / declared_outside_scope / uncertain，rationale 为具体人类选材依据，最长600字符，不应包含私人资料。无包、未知版号或摘要留待补，不发明。
+- `claims` 分为 meme、creator、loss、provenance、rights、audio_origin、audio_rights。每类是证据对象列表：`{url,scope,candidate_version_sha256,locator}`。url 需已列在该角色原证据字段（选材/作者证据在 museum_fit 内；其它角色沿用原字段），必须为合规 URL 声明；locator 写明支持判断的段落/日期/页码/时点，最长300字符。scope：meme 用 meme_history；creator/loss 用 original_history；其它用 exact_candidate；context_only 只能做参考，不能替代直接证据。每个对象均须绑定候选摘要。可以为同一真实证据分别注明不同作用与定位；不能把泛科普来源本身当成版权/失传/原声证据。此为结构核验，不证实引用内容。
+- `audio={version_sha256,probe,audibility,origin}`：同票候选摘要；probe 为 audio_stream_present / no_audio_stream_detected / probe_failed / not_examined / no_video_stream（读取获准文件时由既有标题探测记录，当前例全部合成）；audibility 为 audible / silent / unknown；origin 为 original / documented_original_silent / replacement / unknown。原声需要同版本音轨、人的可听性/来源及精确权利证据；记录原作无声仍需原证及实际静音观察；编码的静音轨可以存在，但有音轨不代表可听，更不代表真实原声。失败/无证不补声，不下载、不转码、不合成原声，替换音轨只留人工判断。
+- 分类：declaration_conflict_review（格式/版本/音频/证据矛盾）、declared_outside_scope（明确人工不选）、exact_identity_review（精确身份提示）、evidence_needed（缺声明或原门未过）、related_or_lexical_hint_review（相关/词形线索）、human_evidence_review_only（声明足以给人复核、仍不可发布）。输出原检查字段、逐项补证或冲突原因码，以及弱标题提示，不输出版本证据中的定位文字/摘要或 URL 明细。任何冲突不会因一个有效引文混在无效值里被忽略。
+- 同批 Unicode 归一化标题二元组 Jaccard>=0.72（至少6个共享二元组、长度>=9）仅用于提示人工比较；标题相近或相同不证明媒体相同，不自动合并、删除、接受或判盗用。最多1500候选、20000候选对、过密桶跳过并显式报告 bounded_incomplete；不是视频感知指纹，也不证明没漏近似媒体。原精确查重继续运行。
+- 有效案例仅供人工核对，owner_decision 一律 not_inferred；用户须另行授权媒体访问/投稿。本机审核工具本身没有 PR、Release、上传或外网调用路径。
